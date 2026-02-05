@@ -55,7 +55,7 @@ const FAQ: React.FC = () => {
                                 onClick={() => toggleIndex(index)}
                                 className="w-full py-8 flex justify-between items-center text-left cursor-hover group"
                             >
-                                <span className="font-display text-2xl md:text-3xl text-gray-300 group-hover:text-white transition-colors">
+                                <span className="font-display tracking-tight uppercase text-2xl md:text-3xl text-gray-300 group-hover:text-white transition-colors">
                                     {item.question}
                                 </span>
                                 <motion.div

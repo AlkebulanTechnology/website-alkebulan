@@ -1,15 +1,18 @@
 import { Anton, Manrope } from 'next/font/google';
 import './globals.css';
+import localFont from 'next/font/local';
 
 const anton = Anton({
     variable: '--font-anton',
     weight: ['400'],
     subsets: ['latin'],
 });
-const manrope = Manrope({
-    variable: '--font-manrope',
-    weight: ['300', '400', '600'],
-    subsets: ['latin'],
+
+const helvetica_neue = localFont({
+    src: '../assets/helvetica-neue/HelveticaNeue-Roman.otf',
+    variable: '--helvetica-neue',
+    style: 'normal',
+    weight: '400',
 });
 
 export default function RootLayout({
@@ -20,7 +23,8 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body
-                className={`${manrope.variable} ${anton.variable} antialiased`}
+                suppressHydrationWarning={true}
+                className={`${anton.variable} ${helvetica_neue.variable} antialiased`}
             >
                 {children}
             </body>

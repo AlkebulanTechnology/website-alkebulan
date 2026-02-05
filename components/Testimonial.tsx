@@ -34,8 +34,8 @@ const Testimonials: React.FC = () => {
     const carouselRef = useRef<HTMLDivElement>(null);
 
     return (
-        <section className="py-24 px-6 md:px-20 bg-[#050505] overflow-hidden">
-            <div className="flex justify-between items-end mb-16">
+        <section className="py-24  bg-[#050505] overflow-hidden">
+            <div className="flex px-6 md:px-20 justify-between items-end mb-16">
                 <div>
                     <h2 className="text-sm text-gray-500 uppercase tracking-[0.3em] mb-4">
                         Testimonials
@@ -51,16 +51,16 @@ const Testimonials: React.FC = () => {
 
             <motion.div
                 ref={carouselRef}
-                className="cursor-grab active:cursor-grabbing overflow-hidden"
+                className="cursor-grab active:cursor-grabbing overflow-hidden md:mask-x-from-70% lg:mask-x-from-70% md:mask-x-to-90% lg:mask-x-to-90% "
             >
                 <motion.div
                     drag="x"
                     dragConstraints={{ right: 0, left: -1000 }}
                     className="flex gap-8"
                 >
-                    {testimonials.map((item) => (
+                    {[...testimonials, ...testimonials].map((item, index) => (
                         <motion.div
-                            key={item.id}
+                            key={index}
                             className="min-w-[300px] md:min-w-[500px] bg-white/5 border border-white/10 p-6 md:p-8 backdrop-blur-sm select-none hover:bg-white/10 transition-colors"
                         >
                             <span className="text-6xl text-white/20 font-serif">

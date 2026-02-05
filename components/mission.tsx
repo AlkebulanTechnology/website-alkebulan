@@ -83,7 +83,7 @@ const Services: React.FC = () => {
     }, [selectedService]);
 
     return (
-        <section className="py-24 md:py-40 px-6 md:px-20 relative bg-[#050505]">
+        <section className="py-24 md:py-40 px-6 md:px-20 relative bg-bg">
             <div className="mb-20">
                 <h2 className="text-sm text-gray-500 uppercase tracking-[0.3em] mb-4">
                     Our Expertise
@@ -111,7 +111,7 @@ const Services: React.FC = () => {
                             <span className="text-xs text-gray-500 font-mono">
                                 0{service.id}
                             </span>
-                            <h4 className="font-display text-4xl md:text-6xl transition-transform duration-500 group-hover:translate-x-4">
+                            <h4 className="font-display uppercase text-4xl md:text-6xl transition-transform duration-500 group-hover:translate-x-4">
                                 {service.title}
                             </h4>
                         </div>
@@ -140,7 +140,7 @@ const Services: React.FC = () => {
 
                         {/* Hover Reveal Image Placeholder - simulated with gradient */}
                         <motion.div
-                            className="absolute top-1/2 right-[20%] w-[300px] h-[200px] bg-gradient-to-r from-blue-900 to-purple-900 rounded-lg pointer-events-none opacity-0 blur-xl"
+                            className="absolute top-1/2 right-[20%] w-75 h-50 bg-linear-to-r from-blue-900 to-accent-mutated rounded-lg pointer-events-none opacity-0 blur-xl"
                             animate={{
                                 opacity:
                                     hoveredService === service.id ? 0.4 : 0,
@@ -164,7 +164,7 @@ const Services: React.FC = () => {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={() => setSelectedService(null)}
-                            className="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] cursor-pointer"
+                            className="fixed inset-0 bg-black/80 backdrop-blur-md z-60 cursor-pointer"
                         />
 
                         {/* Modal Container */}
@@ -176,7 +176,7 @@ const Services: React.FC = () => {
                                 duration: 0.5,
                                 ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="fixed inset-0 z-[70] flex items-center justify-center pointer-events-none p-4 md:p-10"
+                            className="fixed inset-0 z-70 flex items-center justify-center pointer-events-none p-4 md:p-10"
                         >
                             <div className="bg-[#0a0a0a] w-full max-w-4xl max-h-[90vh] overflow-y-auto pointer-events-auto border border-white/10 rounded-2xl shadow-2xl relative flex flex-col md:flex-row">
                                 {/* Close Button */}
@@ -189,7 +189,7 @@ const Services: React.FC = () => {
 
                                 {/* Left: Visual/Title */}
                                 <div className="w-full md:w-2/5 bg-white/5 p-10 flex flex-col justify-between relative overflow-hidden">
-                                    <div className="absolute inset-0 opacity-20 bg-gradient-to-br from-blue-900 via-purple-900 to-black" />
+                                    <div className="absolute inset-0 opacity-20 bg-linear-to-br from-accent-mutated via-accent to-black" />
                                     <div className="relative z-10">
                                         <span className="text-6xl md:text-8xl font-display text-white/10 absolute -top-4 -left-4">
                                             0{selectedService.id}
@@ -233,7 +233,7 @@ const Services: React.FC = () => {
                                                 (feature, i) => (
                                                     <li
                                                         key={i}
-                                                        className="flex items-center gap-4 text-gray-400"
+                                                        className="flex items-center gap-1 text-gray-400"
                                                     >
                                                         <div className="w-6 h-6 rounded-full bg-accent-color/10 flex items-center justify-center shrink-0">
                                                             <Check className="w-3 h-3 text-accent-color" />
